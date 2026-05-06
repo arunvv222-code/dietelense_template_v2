@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Diet Lense</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🥦</div>
+      <span class="sidebar-brand-name">Diet Lense</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="food-log.html" class="nav-item">
+        <span class="nav-icon">🍽</span> Food Log
+      </a>
+      <a href="profile.html" class="nav-item active">
+        <span class="nav-icon">👤</span> My Profile
+      </a>
+      <div class="nav-section-label">Account</div>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">🚪</span> Sign Out
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">Arjun K</div>
+          <div class="user-email">arjun.k@example.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">My Profile</span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('edit-modal').classList.remove('hidden')">Edit Profile</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+
+      <!-- Success banner (visible as demo) -->
+      <div class="alert alert-success mb-20">
+        <span>✓</span>
+        <span>Profile is up to date. Your calorie target has been recalculated.</span>
+      </div>
+
+      <!-- Hero Banner -->
+      <div class="profile-hero fade-in-up">
+        <div class="user-avatar-lg">A</div>
+        <div class="profile-hero-info">
+          <h2>Arjun Krishnan</h2>
+          <p>arjun.k@example.com &nbsp;·&nbsp; Member since Jan 2025</p>
+          <div class="profile-hero-stats">
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">175</div>
+              <div class="profile-stat-label">Height (cm)</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">72</div>
+              <div class="profile-stat-label">Weight (kg)</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">28</div>
+              <div class="profile-stat-label">Age</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">Male</div>
+              <div class="profile-stat-label">Gender</div>
+            </div>
+          </div>
+        </div>
+        <div class="bmr-badge">
+          <div class="bmr-badge-value">2,184</div>
+          <div class="bmr-badge-label">kcal / day target</div>
+        </div>
+      </div>
+
+      <!-- Details Grid -->
+      <div class="dashboard-grid">
+
+        <!-- Body Metrics Card -->
+        <div class="card fade-in-up stagger-1">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Body Metrics</div>
+              <div class="card-subtitle">Your physical measurements</div>
+            </div>
+            <span class="tag tag-green">Saved</span>
+          </div>
+
+          <div class="profile-detail-list">
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Height</span>
+              <span class="profile-detail-val">175.0 cm</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Weight</span>
+              <span class="profile-detail-val">72.0 kg</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Age</span>
+              <span class="profile-detail-val">28 years</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Gender</span>
+              <span class="profile-detail-val">Male</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">BMI</span>
+              <span class="profile-detail-val">23.5 <span class="tag tag-green">Normal</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity & Calories Card -->
+        <div class="card fade-in-up stagger-2">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Activity &amp; Calories</div>
+              <div class="card-subtitle">Based on Mifflin-St Jeor equation</div>
+            </div>
+          </div>
+
+          <div class="profile-detail-list">
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Activity Level</span>
+              <span class="profile-detail-val">Lightly active</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Multiplier</span>
+              <span class="profile-detail-val">× 1.375</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Base BMR</span>
+              <span class="profile-detail-val">1,789 kcal</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Daily Target (TDEE)</span>
+              <span class="profile-detail-val text-primary font-600">2,184 kcal</span>
+            </div>
+            <div class="profile-detail-row">
+              <span class="profile-detail-key">Calorie deficit for loss</span>
+              <span class="profile-detail-val">1,684 kcal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diet Plan CTA -->
+        <div class="diet-plan-card fade-in-up stagger-3">
+          <h3>Generate a Diet Plan</h3>
+          <p>Set a weight goal and let AI design a personalised meal plan tailored to your profile.</p>
+          <button class="btn btn-accent" onclick="document.getElementById('diet-plan-modal').classList.remove('hidden')">
+            Get My Plan →
+          </button>
+        </div>
+
+        <!-- Account Info Card -->
+        <div class="card span-2 fade-in-up stagger-4">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Account Details</div>
+              <div class="card-subtitle">Your registered information</div>
+            </div>
+          </div>
+          <div class="account-info-grid">
+            <div class="account-info-item">
+              <div class="account-info-label">Username</div>
+              <div class="account-info-value">arjun_k</div>
+            </div>
+            <div class="account-info-item">
+              <div class="account-info-label">Email</div>
+              <div class="account-info-value">arjun.k@example.com</div>
+            </div>
+            <div class="account-info-item">
+              <div class="account-info-label">Phone</div>
+              <div class="account-info-value">+91 98765 43210</div>
+            </div>
+            <div class="account-info-item">
+              <div class="account-info-label">Member Since</div>
+              <div class="account-info-value">January 12, 2025</div>
+            </div>
+            <div class="account-info-item">
+              <div class="account-info-label">Total Entries Logged</div>
+              <div class="account-info-value">147</div>
+            </div>
+            <div class="account-info-item">
+              <div class="account-info-label">Current Streak</div>
+              <div class="account-info-value">🔥 14 days</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay hidden" id="edit-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title">Update Profile</h2>
+      <button class="modal-close" onclick="document.getElementById('edit-modal').classList.add('hidden')">✕</button>
+    </div>
+
+    <div class="form-row form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="edit-height">Height (cm)</label>
+        <input id="edit-height" type="number" class="form-control" value="175" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-weight">Weight (kg)</label>
+        <input id="edit-weight" type="number" class="form-control" value="72" />
+      </div>
+    </div>
+
+    <div class="form-row form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="edit-age">Age</label>
+        <input id="edit-age" type="number" class="form-control" value="28" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-gender">Gender</label>
+        <select id="edit-gender" class="form-control">
+          <option value="male" selected>Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="edit-activity">Activity Level</label>
+      <select id="edit-activity" class="form-control">
+        <option value="1.2">Sedentary (little/no exercise)</option>
+        <option value="1.375" selected>Lightly active (1-3 days/week)</option>
+        <option value="1.55">Moderately active (3-5 days/week)</option>
+        <option value="1.725">Very active (6-7 days/week)</option>
+        <option value="1.9">Extra active</option>
+      </select>
+    </div>
+
+    <div class="flex gap-12 mt-16">
+      <button class="btn btn-primary" onclick="document.getElementById('edit-modal').classList.add('hidden')">Save Changes</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('edit-modal').classList.add('hidden')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Diet Plan Modal -->
+<div class="modal-overlay hidden" id="diet-plan-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title">Create Diet Plan</h2>
+      <button class="modal-close" onclick="document.getElementById('diet-plan-modal').classList.add('hidden')">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="dp-goal">Goal</label>
+      <select id="dp-goal" class="form-control">
+        <option value="weight loss" selected>Weight Loss</option>
+        <option value="weight gain">Weight Gain</option>
+        <option value="maintenance">Maintenance</option>
+        <option value="muscle gain">Muscle Gain</option>
+      </select>
+    </div>
+
+    <div class="form-row form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="dp-target">Target Weight (kg)</label>
+        <input id="dp-target" type="number" class="form-control" value="65" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dp-duration">Duration (months)</label>
+        <input id="dp-duration" type="number" class="form-control" value="3" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block mt-8" onclick="document.getElementById('diet-plan-modal').classList.add('hidden')">
+      Create My Plan
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Log — Diet Lense</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🥦</div>
+      <span class="sidebar-brand-name">Diet Lense</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="food-log.html" class="nav-item active">
+        <span class="nav-icon">🍽</span> Food Log
+        <span class="nav-badge">12</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span> My Profile
+      </a>
+      <div class="nav-section-label">Account</div>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">🚪</span> Sign Out
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">Arjun K</div>
+          <div class="user-email">arjun.k@example.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">Food Log</span>
+        <div class="date-badge">
+          <span>📅</span>
+          <span>Wednesday, 29 April 2026</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('add-food-modal').classList.remove('hidden')">
+          + Add Food Entry
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+      <!-- Tabs -->
+      <div class="tab-bar">
+        <button class="tab-btn active">All Entries</button>
+        <button class="tab-btn">Upload Food Photo</button>
+      </div>
+
+      <!-- Daily Calorie Bar -->
+      <div class="card mb-24 fade-in-up">
+        <div class="daily-cal-row">
+          <div class="daily-cal-item">
+            <div class="daily-cal-value text-primary">1,640</div>
+            <div class="daily-cal-label">consumed</div>
+          </div>
+          <div class="daily-cal-divider"></div>
+          <div class="daily-cal-item">
+            <div class="daily-cal-value">2,184</div>
+            <div class="daily-cal-label">target</div>
+          </div>
+          <div class="daily-cal-divider"></div>
+          <div class="daily-cal-item">
+            <div class="daily-cal-value text-primary">544</div>
+            <div class="daily-cal-label">remaining</div>
+          </div>
+          <div class="daily-cal-bar-wrap">
+            <div class="daily-cal-label mb-4">Today's progress</div>
+            <div class="progress-track" style="height:12px;">
+              <div class="progress-fill" style="width:75%;"></div>
+            </div>
+            <div class="daily-cal-pct">75% of daily goal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search food entries…" value="" />
+        </div>
+        <button class="filter-chip active">All</button>
+        <button class="filter-chip">Breakfast</button>
+        <button class="filter-chip">Lunch</button>
+        <button class="filter-chip">Dinner</button>
+        <button class="filter-chip">Snack</button>
+      </div>
+
+      <!-- ===== BREAKFAST GROUP ===== -->
+      <div class="log-group fade-in-up stagger-1">
+        <div class="log-group-header">
+          <div class="log-group-title">
+            <span>🌅</span>
+            <span>Breakfast</span>
+            <span class="tag tag-amber">3 items</span>
+          </div>
+          <div class="log-group-total">480 kcal</div>
+        </div>
+
+        <div class="food-log-list">
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">🥣</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Oats with Banana &amp; Honey</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-breakfast">Breakfast</span>
+                <span class="food-log-tag">1 cup</span>
+                <span class="text-xs text-muted">7:30 AM</span>
+              </div>
+            </div>
+            <div class="food-log-calories">310 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">🥛</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Low-fat Milk</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-breakfast">Breakfast</span>
+                <span class="food-log-tag">250 ml</span>
+                <span class="text-xs text-muted">7:35 AM</span>
+              </div>
+            </div>
+            <div class="food-log-calories">110 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">🍌</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Banana</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-breakfast">Breakfast</span>
+                <span class="food-log-tag">1 medium</span>
+                <span class="text-xs text-muted">7:40 AM</span>
+              </div>
+            </div>
+            <div class="food-log-calories">60 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== LUNCH GROUP ===== -->
+      <div class="log-group fade-in-up stagger-2">
+        <div class="log-group-header">
+          <div class="log-group-title">
+            <span>☀️</span>
+            <span>Lunch</span>
+            <span class="tag tag-green">3 items</span>
+          </div>
+          <div class="log-group-total">720 kcal</div>
+        </div>
+
+        <div class="food-log-list">
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">🍛</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Kerala Chicken Curry with Rice</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-lunch">Lunch</span>
+                <span class="food-log-tag">400 g</span>
+                <span class="text-xs text-muted">1:15 PM</span>
+                <span class="tag tag-green">AI Scanned</span>
+              </div>
+            </div>
+            <div class="food-log-calories">520 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">🥗</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Mixed Vegetable Salad</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-lunch">Lunch</span>
+                <span class="food-log-tag">1 bowl</span>
+                <span class="text-xs text-muted">1:20 PM</span>
+              </div>
+            </div>
+            <div class="food-log-calories">120 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">🍋</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Lemon Water</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-lunch">Lunch</span>
+                <span class="food-log-tag">300 ml</span>
+                <span class="text-xs text-muted">1:25 PM</span>
+              </div>
+            </div>
+            <div class="food-log-calories">80 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== SNACK GROUP ===== -->
+      <div class="log-group fade-in-up stagger-3">
+        <div class="log-group-header">
+          <div class="log-group-title">
+            <span>🍎</span>
+            <span>Snack</span>
+            <span class="tag tag-purple">2 items</span>
+          </div>
+          <div class="log-group-total">230 kcal</div>
+        </div>
+
+        <div class="food-log-list">
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">☕</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Masala Chai with Milk</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-snack">Snack</span>
+                <span class="food-log-tag">200 ml</span>
+                <span class="text-xs text-muted">4:00 PM</span>
+              </div>
+            </div>
+            <div class="food-log-calories">80 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+          <div class="food-log-item">
+            <div class="food-log-thumb">🥜</div>
+            <div class="food-log-info">
+              <div class="food-log-name">Mixed Nuts (Almonds &amp; Cashews)</div>
+              <div class="food-log-meta">
+                <span class="food-log-tag food-log-tag-snack">Snack</span>
+                <span class="food-log-tag">30 g</span>
+                <span class="text-xs text-muted">4:10 PM</span>
+              </div>
+            </div>
+            <div class="food-log-calories">150 kcal</div>
+            <div class="food-log-actions">
+              <button class="btn-icon btn" onclick="document.getElementById('edit-food-modal').classList.remove('hidden')">✏️</button>
+              <button class="btn-icon btn" onclick="document.getElementById('delete-modal').classList.remove('hidden')">🗑</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== DINNER GROUP (pending) ===== -->
+      <div class="log-group fade-in-up stagger-4">
+        <div class="log-group-header">
+          <div class="log-group-title">
+            <span>🌙</span>
+            <span>Dinner</span>
+            <span class="tag">Not logged yet</span>
+          </div>
+          <div class="log-group-total text-muted">0 kcal</div>
+        </div>
+
+        <div class="empty-state" style="padding:32px 0;">
+          <div class="empty-state-icon" style="font-size:36px;">🌙</div>
+          <p class="empty-state-title" style="font-size:1rem;">No dinner logged yet</p>
+          <p class="empty-state-text">Don't forget to log your dinner!</p>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('add-food-modal').classList.remove('hidden')">
+            + Add Dinner
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== ADD FOOD MODAL ===== -->
+<div class="modal-overlay hidden" id="add-food-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title">Add Food Entry</h2>
+      <button class="modal-close" onclick="document.getElementById('add-food-modal').classList.add('hidden')">✕</button>
+    </div>
+
+    <!-- Tabs inside modal -->
+    <div class="tab-bar" style="margin-bottom:20px;">
+      <button class="tab-btn active">Manual Entry</button>
+      <button class="tab-btn">Upload Photo</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="food-name">Food Name</label>
+      <input id="food-name" type="text" class="form-control" placeholder="e.g. Grilled Chicken Rice" />
+    </div>
+
+    <div class="form-row form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="food-meal-type">Meal Type</label>
+        <select id="food-meal-type" class="form-control">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner" selected>Dinner</option>
+          <option value="snack">Snack</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="food-calories">Calories (kcal)</label>
+        <input id="food-calories" type="number" class="form-control" placeholder="e.g. 450" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="food-serving">Serving Size</label>
+      <input id="food-serving" type="text" class="form-control" placeholder="e.g. 300 g or 1 cup" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="food-notes">Notes (optional)</label>
+      <textarea id="food-notes" class="form-control" placeholder="Any extra details…"></textarea>
+    </div>
+
+    <div class="flex gap-12 mt-8">
+      <button class="btn btn-primary" onclick="document.getElementById('add-food-modal').classList.add('hidden')">Save Entry</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('add-food-modal').classList.add('hidden')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EDIT FOOD MODAL ===== -->
+<div class="modal-overlay hidden" id="edit-food-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title">Edit Food Entry</h2>
+      <button class="modal-close" onclick="document.getElementById('edit-food-modal').classList.add('hidden')">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="edit-food-name">Food Name</label>
+      <input id="edit-food-name" type="text" class="form-control" value="Oats with Banana &amp; Honey" />
+    </div>
+
+    <div class="form-row form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="edit-food-meal">Meal Type</label>
+        <select id="edit-food-meal" class="form-control">
+          <option value="breakfast" selected>Breakfast</option>
+          <option value="lunch">Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="snack">Snack</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="edit-food-cal">Calories (kcal)</label>
+        <input id="edit-food-cal" type="number" class="form-control" value="310" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="edit-food-serving">Serving Size</label>
+      <input id="edit-food-serving" type="text" class="form-control" value="1 cup" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="edit-food-notes">Notes</label>
+      <textarea id="edit-food-notes" class="form-control">With 1 tsp honey and half banana sliced on top.</textarea>
+    </div>
+
+    <div class="flex gap-12 mt-8">
+      <button class="btn btn-primary" onclick="document.getElementById('edit-food-modal').classList.add('hidden')">Update Entry</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('edit-food-modal').classList.add('hidden')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DELETE CONFIRM MODAL ===== -->
+<div class="modal-overlay hidden" id="delete-modal">
+  <div class="modal-box" style="max-width:380px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Delete Entry?</h2>
+      <button class="modal-close" onclick="document.getElementById('delete-modal').classList.add('hidden')">✕</button>
+    </div>
+    <p class="text-muted mb-24">This food entry will be permanently deleted. This action cannot be undone.</p>
+    <div class="flex gap-12">
+      <button class="btn btn-danger" onclick="document.getElementById('delete-modal').classList.add('hidden')">Yes, Delete</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('delete-modal').classList.add('hidden')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

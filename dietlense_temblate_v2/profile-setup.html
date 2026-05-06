@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set Up Profile — Diet Lense</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="auth-panel-right" style="min-height:100vh; background:var(--clr-bg);">
+  <div class="setup-page-inner fade-in-up">
+
+    <!-- Brand -->
+    <div class="auth-brand mb-32 setup-brand">
+      <div class="auth-brand-icon">🥦</div>
+      <span class="auth-brand-name setup-brand-name">Diet Lense</span>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="setup-steps mb-32">
+      <div class="setup-step done">
+        <div class="step-wrap">
+          <div class="step-circle">✓</div>
+          <div class="step-label">Account</div>
+        </div>
+      </div>
+      <div class="step-connector done"></div>
+      <div class="setup-step active">
+        <div class="step-wrap">
+          <div class="step-circle">2</div>
+          <div class="step-label">Profile</div>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="setup-step">
+        <div class="step-wrap">
+          <div class="step-circle">3</div>
+          <div class="step-label">Goals</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-header mb-24">
+      <h1>Tell us about yourself</h1>
+      <p>We'll calculate your daily calorie target using the Mifflin-St Jeor formula.</p>
+    </div>
+
+    <div class="card">
+
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="height">Height (cm)</label>
+          <input id="height" name="height" type="number" class="form-control" value="175" min="100" max="250" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="weight">Weight (kg)</label>
+          <input id="weight" name="weight" type="number" class="form-control" value="72" min="30" max="300" step="0.1" />
+        </div>
+      </div>
+
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="age">Age (years)</label>
+          <input id="age" name="age" type="number" class="form-control" value="28" min="10" max="120" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gender">Gender</label>
+          <select id="gender" name="gender" class="form-control">
+            <option value="male" selected>Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="activity_level">Activity Level</label>
+        <select id="activity_level" name="activity_level" class="form-control">
+          <option value="1.2">Sedentary (little/no exercise)</option>
+          <option value="1.375" selected>Lightly active (exercise 1-3 days/week)</option>
+          <option value="1.55">Moderately active (exercise 3-5 days/week)</option>
+          <option value="1.725">Very active (exercise 6-7 days/week)</option>
+          <option value="1.9">Extra active (very intense activity)</option>
+        </select>
+        <div class="form-hint">This adjusts your BMR to get your Total Daily Energy Expenditure (TDEE).</div>
+      </div>
+
+      <!-- Calculated Preview -->
+      <div class="bmr-preview-box">
+        <div class="bmr-preview-label">Estimated Daily Calorie Target</div>
+        <div class="bmr-preview-value">2,184 <span>kcal / day</span></div>
+        <div class="bmr-preview-hint">Based on your height, weight, age, gender &amp; activity level</div>
+      </div>
+
+      <div class="flex gap-12 mt-24">
+        <a href="dashboard.html" class="btn btn-primary btn-lg">Save &amp; Continue</a>
+        <a href="dashboard.html" class="btn btn-ghost btn-lg">Skip for now</a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Diet Lense</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">🥦</div>
+      <span class="sidebar-brand-name">Diet Lense</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="food-log.html" class="nav-item">
+        <span class="nav-icon">🍽</span> Food Log
+        <span class="nav-badge">12</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span> My Profile
+      </a>
+      <div class="nav-section-label">Account</div>
+      <a href="login.html" class="nav-item">
+        <span class="nav-icon">🚪</span> Sign Out
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">Arjun K</div>
+          <div class="user-email">arjun.k@example.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div>
+          <div class="topbar-title">Good morning, Arjun 👋</div>
+          <div class="topbar-breadcrumb">Here's your nutrition summary for <span>Wednesday, 29 April 2026</span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-badge">
+          <span>📅</span>
+          <span>29 April 2026</span>
+        </div>
+        <a href="food-log.html" class="btn btn-primary btn-sm">+ Log Food</a>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+      <!-- ===== STAT CARDS ===== -->
+      <div class="stat-grid">
+
+        <div class="stat-card fade-in-up stagger-1">
+          <div class="stat-icon-wrap stat-icon-green">🔥</div>
+          <div>
+            <div class="stat-value">1,640</div>
+            <div class="stat-label">kcal consumed today</div>
+          </div>
+          <div class="stat-change up">↑ 75% of goal</div>
+        </div>
+
+        <div class="stat-card fade-in-up stagger-2">
+          <div class="stat-icon-wrap stat-icon-amber">🎯</div>
+          <div>
+            <div class="stat-value">2,184</div>
+            <div class="stat-label">kcal daily target</div>
+          </div>
+          <div class="stat-change">544 kcal remaining</div>
+        </div>
+
+        <div class="stat-card fade-in-up stagger-3">
+          <div class="stat-icon-wrap stat-icon-blue">🍽</div>
+          <div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">meals logged today</div>
+          </div>
+          <div class="stat-change up">↑ 3 more than yesterday</div>
+        </div>
+
+        <div class="stat-card fade-in-up stagger-4">
+          <div class="stat-icon-wrap stat-icon-red">🔥</div>
+          <div>
+            <div class="stat-value">14</div>
+            <div class="stat-label">day logging streak</div>
+          </div>
+          <div class="stat-change up">🔥 Personal best!</div>
+        </div>
+
+      </div>
+
+      <!-- ===== MAIN GRID ===== -->
+      <div class="dashboard-grid">
+
+        <!-- Calorie Ring -->
+        <div class="card fade-in-up stagger-2">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Today's Calories</div>
+              <div class="card-subtitle">544 kcal remaining</div>
+            </div>
+            <span class="tag tag-green">On Track</span>
+          </div>
+
+          <div class="calorie-ring-wrap">
+            <div class="calorie-ring">
+              <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                <!-- Track -->
+                <circle
+                  fill="none"
+                  stroke="var(--clr-surface-2)"
+                  stroke-width="14"
+                  cx="80" cy="80" r="70"
+                />
+                <!-- Fill: 75% = dashoffset = circumference * (1 - 0.75) = 439.8 * 0.25 = 110 -->
+                <circle
+                  fill="none"
+                  stroke="var(--clr-primary)"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                  stroke-dasharray="439.8"
+                  stroke-dashoffset="110"
+                  cx="80" cy="80" r="70"
+                  transform="rotate(-90 80 80)"
+                />
+              </svg>
+              <div class="calorie-ring-center">
+                <div class="calorie-ring-number">1,640</div>
+                <div class="calorie-ring-unit">kcal</div>
+              </div>
+            </div>
+
+            <div class="ring-legend">
+              <div class="ring-legend-item">
+                <div class="ring-legend-dot" style="background:var(--clr-primary);"></div>
+                <div>
+                  <div class="ring-legend-val">1,640</div>
+                  <div class="ring-legend-label">Consumed</div>
+                </div>
+              </div>
+              <div class="ring-legend-item">
+                <div class="ring-legend-dot" style="background:var(--clr-surface-2);border:2px solid var(--clr-border);"></div>
+                <div>
+                  <div class="ring-legend-val">2,184</div>
+                  <div class="ring-legend-label">Target</div>
+                </div>
+              </div>
+              <div class="ring-legend-item">
+                <div class="ring-legend-dot" style="background:var(--clr-accent);"></div>
+                <div>
+                  <div class="ring-legend-val">544</div>
+                  <div class="ring-legend-label">Remaining</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meal Breakdown -->
+        <div class="card fade-in-up stagger-3">
+          <div class="card-header">
+            <div>
+              <div class="card-title">By Meal Type</div>
+              <div class="card-subtitle">Calorie distribution</div>
+            </div>
+          </div>
+
+          <div class="meal-bars">
+
+            <div class="meal-bar-item">
+              <div class="meal-bar-header">
+                <span class="meal-bar-name">🌅 Breakfast</span>
+                <span class="meal-bar-val">480 kcal</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill progress-fill-amber" style="width:66%;"></div>
+              </div>
+              <div class="meal-bar-sub">22% of today's intake</div>
+            </div>
+
+            <div class="meal-bar-item">
+              <div class="meal-bar-header">
+                <span class="meal-bar-name">☀️ Lunch</span>
+                <span class="meal-bar-val">720 kcal</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:100%;"></div>
+              </div>
+              <div class="meal-bar-sub">44% of today's intake</div>
+            </div>
+
+            <div class="meal-bar-item">
+              <div class="meal-bar-header">
+                <span class="meal-bar-name">🌙 Dinner</span>
+                <span class="meal-bar-val">0 kcal</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill progress-fill-blue" style="width:0%;"></div>
+              </div>
+              <div class="meal-bar-sub text-muted">Not logged yet</div>
+            </div>
+
+            <div class="meal-bar-item">
+              <div class="meal-bar-header">
+                <span class="meal-bar-name">🍎 Snack</span>
+                <span class="meal-bar-val">230 kcal</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill progress-fill-red" style="width:32%;"></div>
+              </div>
+              <div class="meal-bar-sub">14% of today's intake</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Weekly Summary Chart (SVG) -->
+        <div class="card span-2 fade-in-up stagger-3">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Weekly Calorie Trend</div>
+              <div class="card-subtitle">Mon 23 Apr — Wed 29 Apr 2026</div>
+            </div>
+            <span class="tag tag-blue">7-day view</span>
+          </div>
+
+          <!-- Inline SVG bar chart — pure HTML/CSS, no JS -->
+          <div class="week-chart">
+            <div class="week-bar-group">
+              <div class="week-bar-wrap">
+                <div class="week-bar-label-top">2,010</div>
+                <div class="week-bar-outer">
+                  <div class="week-bar-fill week-bar-over" style="height:92%;"></div>
+                </div>
+              </div>
+              <div class="week-bar-day">Mon</div>
+            </div>
+            <div class="week-bar-group">
+              <div class="week-bar-wrap">
+                <div class="week-bar-label-top">1,890</div>
+                <div class="week-bar-outer">
+                  <div class="week-bar-fill week-bar-under" style="height:86%;"></div>
+                </div>
+              </div>
+              <div class="week-bar-day">Tue</div>
+            </div>
+            <div class="week-bar-group">
+              <div class="week-bar-wrap">
+                <div class="week-bar-label-top">2,240</div>
+                <div class="week-bar-outer">
+                  <div class="week-bar-fill week-bar-over" style="height:100%;"></div>
+                </div>
+              </div>
+              <div class="week-bar-day">Wed</div>
+            </div>
+            <div class="week-bar-group">
+              <div class="week-bar-wrap">
+                <div class="week-bar-label-top">2,050</div>
+                <div class="week-bar-outer">
+                  <div class="week-bar-fill week-bar-over" style="height:94%;"></div>
+                </div>
+              </div>
+              <div class="week-bar-day">Thu</div>
+            </div>
+            <div class="week-bar-group">
+              <div class="week-bar-wrap">
+                <div class="week-bar-label-top">1,740</div>
+                <div class="week-bar-outer">
+                  <div class="week-bar-fill week-bar-under" style="height:80%;"></div>
+                </div>
+              </div>
+              <div class="week-bar-day">Fri</div>
+            </div>
+            <div class="week-bar-group">
+              <div class="week-bar-wrap">
+                <div class="week-bar-label-top">2,180</div>
+                <div class="week-bar-outer">
+                  <div class="week-bar-fill week-bar-over" style="height:99%;"></div>
+                </div>
+              </div>
+              <div class="week-bar-day">Sat</div>
+            </div>
+            <div class="week-bar-group">
+              <div class="week-bar-wrap">
+                <div class="week-bar-label-top">1,640</div>
+                <div class="week-bar-outer">
+                  <div class="week-bar-fill week-bar-today" style="height:75%;"></div>
+                </div>
+              </div>
+              <div class="week-bar-day">Today</div>
+            </div>
+          </div>
+
+          <div class="week-chart-legend">
+            <div class="week-legend-item">
+              <div class="week-legend-dot" style="background:var(--clr-primary);"></div>
+              <span>Above 1,800 kcal</span>
+            </div>
+            <div class="week-legend-item">
+              <div class="week-legend-dot" style="background:var(--clr-accent);"></div>
+              <span>Below 1,800 kcal</span>
+            </div>
+            <div class="week-legend-item">
+              <div class="week-legend-dot" style="background:var(--clr-info);"></div>
+              <span>Today (in progress)</span>
+            </div>
+            <div class="week-target-line">
+              <span>— Daily target: 2,184 kcal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Food Logs -->
+        <div class="card span-2 fade-in-up stagger-4">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Entries</div>
+              <div class="card-subtitle">Today's food log highlights</div>
+            </div>
+            <a href="food-log.html" class="btn btn-ghost btn-sm">View All →</a>
+          </div>
+
+          <div class="food-log-list">
+
+            <div class="food-log-item">
+              <div class="food-log-thumb">🍛</div>
+              <div class="food-log-info">
+                <div class="food-log-name">Kerala Chicken Curry with Rice</div>
+                <div class="food-log-meta">
+                  <span class="food-log-tag food-log-tag-lunch">Lunch</span>
+                  <span class="food-log-tag">400 g</span>
+                  <span class="text-xs text-muted">1:15 PM</span>
+                  <span class="tag tag-green">AI Scanned</span>
+                </div>
+              </div>
+              <div class="food-log-calories">520 kcal</div>
+              <div class="food-log-actions">
+                <a href="food-log.html" class="btn-icon btn">✏️</a>
+              </div>
+            </div>
+
+            <div class="food-log-item">
+              <div class="food-log-thumb">🥣</div>
+              <div class="food-log-info">
+                <div class="food-log-name">Oats with Banana &amp; Honey</div>
+                <div class="food-log-meta">
+                  <span class="food-log-tag food-log-tag-breakfast">Breakfast</span>
+                  <span class="food-log-tag">1 cup</span>
+                  <span class="text-xs text-muted">7:30 AM</span>
+                </div>
+              </div>
+              <div class="food-log-calories">310 kcal</div>
+              <div class="food-log-actions">
+                <a href="food-log.html" class="btn-icon btn">✏️</a>
+              </div>
+            </div>
+
+            <div class="food-log-item">
+              <div class="food-log-thumb">🥜</div>
+              <div class="food-log-info">
+                <div class="food-log-name">Mixed Nuts (Almonds &amp; Cashews)</div>
+                <div class="food-log-meta">
+                  <span class="food-log-tag food-log-tag-snack">Snack</span>
+                  <span class="food-log-tag">30 g</span>
+                  <span class="text-xs text-muted">4:10 PM</span>
+                </div>
+              </div>
+              <div class="food-log-calories">150 kcal</div>
+              <div class="food-log-actions">
+                <a href="food-log.html" class="btn-icon btn">✏️</a>
+              </div>
+            </div>
+
+            <div class="food-log-item">
+              <div class="food-log-thumb">🥗</div>
+              <div class="food-log-info">
+                <div class="food-log-name">Mixed Vegetable Salad</div>
+                <div class="food-log-meta">
+                  <span class="food-log-tag food-log-tag-lunch">Lunch</span>
+                  <span class="food-log-tag">1 bowl</span>
+                  <span class="text-xs text-muted">1:20 PM</span>
+                </div>
+              </div>
+              <div class="food-log-calories">120 kcal</div>
+              <div class="food-log-actions">
+                <a href="food-log.html" class="btn-icon btn">✏️</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Quick Add -->
+        <div class="card fade-in-up stagger-3">
+          <div class="card-header">
+            <div class="card-title">Quick Add</div>
+          </div>
+          <p class="text-muted text-sm mb-16">Log a meal fast — fill in the basics.</p>
+
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Food name (e.g. apple)" />
+          </div>
+          <div class="form-row form-row-2">
+            <div class="form-group">
+              <select class="form-control">
+                <option>Breakfast</option>
+                <option selected>Dinner</option>
+                <option>Lunch</option>
+                <option>Snack</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <input type="number" class="form-control" placeholder="kcal" />
+            </div>
+          </div>
+          <a href="food-log.html" class="btn btn-primary btn-block">Log Entry</a>
+        </div>
+
+        <!-- Nutrition Tips -->
+        <div class="card fade-in-up stagger-4">
+          <div class="card-header">
+            <div class="card-title">Today's Tip 💡</div>
+          </div>
+          <div class="tip-card-body">
+            <div class="tip-icon">🥗</div>
+            <p class="tip-text">
+              You still have <strong>544 kcal</strong> left for dinner. Aim for a protein-rich meal — grilled fish or
+              dal with chapati fits perfectly within your remaining budget.
+            </p>
+          </div>
+          <div class="tip-divider"></div>
+          <div class="tip-stats-row">
+            <div class="tip-stat">
+              <div class="tip-stat-val text-primary">147</div>
+              <div class="tip-stat-label">Total entries logged</div>
+            </div>
+            <div class="tip-stat">
+              <div class="tip-stat-val">6/7</div>
+              <div class="tip-stat-label">Days on target this week</div>
+            </div>
+            <div class="tip-stat">
+              <div class="tip-stat-val text-primary">−0.4 kg</div>
+              <div class="tip-stat-label">Est. weekly loss</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diet Plan banner -->
+        <div class="diet-plan-card span-2 fade-in-up stagger-5">
+          <h3>Your Active Diet Plan</h3>
+          <p>Goal: <strong>Weight Loss</strong> · Target: 65 kg in 3 months · Started 15 Apr 2026</p>
+          <div class="diet-plan-progress-row">
+            <div class="diet-plan-stat">
+              <div class="diet-plan-stat-val">72 kg</div>
+              <div class="diet-plan-stat-label">Current</div>
+            </div>
+            <div class="diet-plan-arrow">→</div>
+            <div class="diet-plan-stat">
+              <div class="diet-plan-stat-val">65 kg</div>
+              <div class="diet-plan-stat-label">Goal</div>
+            </div>
+            <div class="diet-plan-bar-wrap">
+              <div class="progress-track" style="height:10px; flex:1;">
+                <div class="progress-fill" style="width:18%; background:var(--clr-accent);"></div>
+              </div>
+              <div class="diet-plan-pct">18% complete · 7 kg to go</div>
+            </div>
+          </div>
+          <a href="profile.html" class="btn btn-accent btn-sm mt-16">Manage Plan →</a>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
